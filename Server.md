@@ -7,7 +7,7 @@ In the ideal scenario, users won't even know that the server is running. They wi
 
 ## For developers
 
-Use ```npm run build:server``` to build the server using _PyInstaller_. This is the whole command: ```pyinstaller --onefile src/server/main.py --name MolStarAppServer --distpath ./dist-server --workpath ./tmp/server --specpath ./tmp/server --clean```. The built executable will be located in ```dist-server``` folder.
+Use ```npm run build:server``` to build the server using _PyInstaller_ (the ```requirements.txt``` file is located alongside server source code). This is the whole command: ```pyinstaller --onefile src/server/main.py --name MolStarAppServer --distpath ./dist-server --workpath ./tmp/server --specpath ./tmp/server --clean```. The built executable will be located in ```dist-server``` folder.
 
 The application spawns the server when it is launched, but if you need to, you can start the server yourself using ```npm run server```. This script starts the server with default parameters. Talking about parameters, let's talk about them in more detail:
 
