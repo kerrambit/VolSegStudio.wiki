@@ -1,4 +1,4 @@
-# Views logic
+# How to import views from MVS?
 
 1. Open ```single``` state tree
     - Although ```single``` state tree does not have any explicit snapshots (views), we create a default snapshot from the ```root```, we also set the new snapshot metadata based on global story metadata (title, description), which is similar to what Molstar does itself.
