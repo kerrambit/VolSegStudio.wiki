@@ -1,6 +1,7 @@
 # Views logic
 
 1. Open ```single``` state tree
+    - Convert it automatically to the ```multiple``` state tree, leave the camera empty if no camera node was defined.
     - Load state tree into context.
     - Load the current (and only) root into the viewer, display the `NewViewCreatorCard`.
     - If there is a change, then override the existing root with applied changes automatically and create ```multiple``` state tree ouf of it, resulting in one snapshot at this moment.
