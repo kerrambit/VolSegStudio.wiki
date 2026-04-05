@@ -30,4 +30,4 @@ It is of course possible to build the server also without using any virtual envi
   run: npm run build:server
 ```
 
-The script this time is not ```build:server:uv```, but just ```build:server```.
+This time, the script is not ```build:server:uv```, but just ```build:server```!
