@@ -20,7 +20,7 @@ export function Header() {
 }
 ```
 
-Menu buttons are handled by a special context provider called ```MenuProvider```. This way, the application can have some initial default buttons, or it can also add buttons based on the current page/component etc.
+Menu buttons are handled by a special context provider called ```MenuProvider```. This way, the application can have some initial default buttons, or it can also add buttons based on the current page/component, replace them and restore them or delete them completely.
 
 ## Provider
 
@@ -34,8 +34,17 @@ retrieveIdByTitle: (name: string) => string | undefined;
 addMenuItemIntoSection: (
     rootMenuItemId: string,
     sectionId: string,
-    newItem: MenuItem
+    newItem: MenuItem,
+    index?: number,
 ) => void;
+addSectionIntoRootItem: (
+    rootMenuItemId: string,
+    section: Section,
+    index?: number,
+) => void;
+deleteMenuItem: (menuItemId: string) => void;
+replaceMenuItem: (menuItemId: string, newItem: MenuItem) => void;
+restoreMenuItem: (menuItemId: string) => void;
 ```
 
 <img width="686" height="432" alt="obrazek" src="https://github.com/user-attachments/assets/b48a863c-8ff2-4502-9912-ed2797a34169" />
@@ -46,7 +55,7 @@ export type Priority = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 export type RootMenuItem = MenuItem & { priority: Priority };
 ```
 
-The highest priority is ```1```. Root menu items are ordered based on priority. As for ```MenuItem```, it is a general object which has ```id```, ```title``` and ```task```, and may have an icon. The most important is ```task``` - this tells what the item is: if it is an action, such as a button with a click handler or a dropdown containing other menu items.
+The highest priority is ```1```. Root menu items are ordered based on priority. As for ```MenuItem```, it is a general object which has ```id```, ```title``` and ```task```, and may have an icon. The most important is ```task``` - this tells what the item is: if it is an _action_, such as a button with a click handler, or a _dropdown _containing other menu items.
 
 ```
 export type MenuItem = {
@@ -84,7 +93,27 @@ export type Section = {
 };
 ```
 
-This way, app menu can be made complex and structured based on app's needs.
+This way, the app menu can be made complex and structured based on the app's needs.
+
+## Initial default menu
+
+Application currently has an initial value containing three root menu items: File, Settings and Help - Settings is just a navigation action, Help will probably contain one section with a few actions, like to show the About dialogue. File item has three sections:
+* general containing two (three) actions: view file, process file and (open recent file)
+* dev-only section with an action to open dev tools
+* exit section with exit action item.
+
+These are considered to be system menu tools, more or less general for all pages, therefore they are defined in ```src/ui/features/menu/systemMenuItems.ts```. However, it is possibly to (delete them, of course) replace them using ```replaceMenuItem``` function and then easily restore the original one using ```restoreMenuItem```:
+
+```
+useEffect(() => {
+    const customExitAction = createCustomExitAction();
+    replaceMenuItem("exit", createExitMenuItem(customExitAction));
+
+    return () => {
+       restoreMenuItem("exit");
+    };
+}, [...]);
+```
 
 ## Usage in page
 
@@ -122,7 +151,7 @@ const clearViewerItem: MenuItem = {
 
 Notice that the ```useEffect``` clean-up function deletes the root menu item after the page is unmounted.
 
-Add ```MenuItem``` into ```Section```:
+You can also add ```MenuItem``` into ```Section``` using ```MenuProvider``` API:
 ```
  useEffect(() => {
         addMenuItemIntoSection("file", "general-file", {
@@ -135,8 +164,9 @@ Add ```MenuItem``` into ```Section```:
                 },
                 type: "secondary",
             },
-        });
+        }, 2); // Index is 2 here, which makes it possible to change order of menu items in the section.
     }, []);
 ```
 
 In this example, the button will remain in the menu for the lifetime of ```MenuProvider``` - which means probably for the app lifetime.
+
