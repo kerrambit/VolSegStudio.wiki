@@ -1,4 +1,4 @@
-'''
+```
 import { app, BrowserWindow, Menu } from "electron";
 import { isDev } from "./utils/util.js";
 import { getTranslationsPath } from "./pathResolver.js";
@@ -77,4 +77,4 @@ function loadLocalTranslation(lang: Language): MenuTranslations {
     }
 }
 
-'''
+```
