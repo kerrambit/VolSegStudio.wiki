@@ -4,6 +4,8 @@ The application operates using **Regimes**, which define the current state of th
 
 The regimes and their states are managed within `RegimeProvider.ts`. The `Viewer` component primarily reacts to these states. The existing regimes are: `idling`, `staging`, `restoring`, and `viewing`.
 
+<img width="1261" height="518" alt="Regimes in MolView Studio drawio" src="https://github.com/user-attachments/assets/ed9daeab-6ff3-4772-8f9b-a60dc7272420" />
+
 ### 1. Idling
 
 * This is the empty, initial default state of the application.
