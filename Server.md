@@ -3,7 +3,7 @@
 The application relies on its functionality on a running server written in Python.
 The implementation of the server is to be found on ```src/server``` (in the future, we will have a dedicated page for its API).
 
-In the ideal scenario, users won't even know that the server is running. They will see only a server status icon in a Footer and they will be able to change a few parameters in Settings. Also, the splash screen contains the string informing that the server is starting.
+In the ideal scenario, users won't even know that the server is running. They will see only a server status icon in a Footer and they will be able to change a few parameters in Settings.
 
 ## For developers
 
