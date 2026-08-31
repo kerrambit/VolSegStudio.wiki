@@ -3,13 +3,36 @@
 The application relies on its functionality on a running server written in Python.
 The implementation of the server is to be found on ```src/server``` (in the future, we will have a dedicated page for its API).
 
-In the ideal scenario, users won't even know that the server is running. They will see only a server status icon in a Footer and they will be able to change a few parameters in Settings.
+In the ideal scenario, users won't even know that the server is running. They will see only a server status icon in a footer and they will be able to change a few parameters in settings.
 
 ## For developers
 
-Use ```npm run build:server``` (or use ```npm run build:server:uv```, see https://github.com/kerrambit/MolStarApp/wiki/Build-server-as-developer) to build the server using _PyInstaller_ (the ```requirements.txt``` file is located alongside server source code). This is the whole command: ```pyinstaller --onefile src/server/main.py --name MolStarAppServer --distpath ./dist-server --workpath ./tmp/server --specpath ./tmp/server --clean```. The built executable will be located in ```dist-server``` folder.
+### Build server
 
-The application spawns the server when it is launched, but if you need to, you can start the server yourself using ```npm run server```. This script starts the server with default parameters. Talking about parameters, let's talk about them in more detail:
+When developing, it is recommended to use ```uv``` package manager. The following steps then explain how to build the server:
+
+1. Go to the root of the project.
+2. Run ```uv init``` to initialise the virtual environment, or run ```uv init --python python3.12``` to specify the Python version (3.12 is currently the version we build the server for).
+3. Run ```uv pip install pyinstaller``` to add _PyInstaller_ into the virtual environment.
+3. Run ```uv add -r src/server/requirements.txt``` to install all other necessary libraries for the server executable.
+4. Run ```source .venv/bin/activate``` to activate the environment.
+5. Run ```npm run build:server:uv``` to build the server into ```dist-server``` folder.
+
+If you want to delete the virtual environment and other files created by ```uv```, use ```rm -rf .venv/ uv.lock pyproject.toml```.
+
+---
+
+It is of course possible to build the server also without using any virtual environment, that is actually what the server building workflow does. This time, the script is not ```build:server:uv```, but just ```build:server```!
+
+---
+
+In any case, the server is built using _PyInstaller_ and this is the whole command under the hood: ```pyinstaller --onefile src/server/main.py --name MolStarAppServer --distpath ./dist-server --workpath ./tmp/server --specpath ./tmp/server --clean```. The built executable will be thhus located in ```dist-server``` folder, as said before.
+
+### Local server spawn
+
+The application spawns the server automatically when it is launched, but if you need to, you can start the server yourself using ```npm run server```. This script starts the server with default parameters. Talking about parameters, let's talk about them in more detail:
+
+### Arguments
 
 #### `--host`
 - **Type:** String
