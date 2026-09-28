@@ -7,9 +7,11 @@ New assets to process are edited via `Add local asset` button at `Scene Manager 
 ### Asset category
 * `Volume`
 * `Segmentation`
+* `Structure`
+* `Annotation`
 * `Other`
 
-Both categories `Volume` and `Segmentation` have their respective default folders in the _asset filesystem structure_ (asset filesystem structure is a term used to describe the relative paths in the final MVSX archive). `Other` category describes assets which are neither volumes nor segmentations, and it is possible to choose the relative path yourself.
+Categories `Volume`, `Segmentation`, `Structure` and `Annotation` have their respective default folders (`/volumes`, `/segmentations`, `/structures` and `/annotations`) in the _asset filesystem structure_ (asset filesystem structure is a term used to describe the relative paths in the final MVSX archive). `Other` category describes assets which are neither volumes nor segmentations, and it is possible to choose the relative path yourself.
 
 Note that the user can choose multiple files to add to the app at the same time. In this case, the user loses the ability to change the name of the asset and can choose only one category for all assets.
 
