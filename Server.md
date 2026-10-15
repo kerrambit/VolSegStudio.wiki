@@ -15,7 +15,7 @@ When developing, it is recommended to use ```uv``` package manager. The followin
 2. Run ```uv venv``` to initialise the virtual environment, or run ```uv venv --python python3.12``` to specify the Python version (3.12 is currently the version we build the server for).
 3. Run ```source .venv/bin/activate``` to activate the environment.
 4. Run ```uv pip install pyinstaller``` to add _PyInstaller_ into the virtual environment.
-5. Run ```uv add -r src/server/requirements.txt``` to install all other necessary libraries for the server executable.
+5. Run ```uv pip install -r src/server/requirements.txt``` to install all other necessary libraries for the server executable.
 6. Run ```npm run build:server:uv``` to build the server into ```dist-server``` folder.
 
 If you want to delete the virtual environment and other files created by ```uv```, use ```rm -rf .venv/ uv.lock pyproject.toml```.
