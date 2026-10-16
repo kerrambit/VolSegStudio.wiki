@@ -4,7 +4,7 @@
 
 New assets to process are edited via `Add local asset` button at `Scene Manager - Assets` sidebar. The application will show a dialogue window where the user can choose a file to be loaded into the app. When the file is chosen, the loading begins behind the scenes; a loader is shown. After the file is loaded, the user can change the name of the asset and choose one of the categories of the asset.
 
-Also, in the background, the file is not just loaded into RAM (into the app context so the user can work with it), but the app also creates a copy of the file in the folder `Processing/<Project GUID>` (note: before the project implementation, we replace Project GUID with a timestamp). It works like this: in this folder, we have a special file, `temporaryFilesMapping.json`, which holds, for each asset object ID, a path where the file sits on the disk. If the file size is small, the file is copied to the folder. In case the file is bigger (size greater than 500MB), we just copy the original filepath. This file is important later on in the pipeline. But now back to asset categories:
+Also, in the background, the file is not just loaded into RAM (into the app context so the user can work with it), but the app also creates a copy of the file in the folder `Processing/<Project GUID>`. It works like this: in this folder, we have a special file, `fileMappings.json`, which holds, for each asset ID, a file path where the given asset sits on the disk. If the asset file size is small, the file is copied to the folder. In case the file is bigger (size greater than 500MB), we just copy the original file path. This file is important later on in the pipeline. But now back to asset categories:
 
 ### Asset category
 * `Volume`
@@ -33,4 +33,4 @@ The downsampling itself is carried out with the `nearest` downsampling algorithm
 
 To export the scene, the user clicks the `Edit` - `Export...` menu item. The special `Export dialogue` is opened. It is prefilled with all asset file paths currently in the views. Here comes the need for the aforementioned file path mappings, because for processing, we went to use the original files (we gather used assets IDs, and then have a look at our mapping file to see the original paths to assets). The user can set up the final processing parameters both for volumes and segmentations (the files for the export are automatically filled using the aforementioned `AssetType`s) and can also choose the bundling method. Then, the processing starts. `Processing` window is opened automatically. After processing, the user can select the file location, and the export is done.
 
-When the project is closed, we clear the `Processing/<Project GUID>` folder of copied assets.
+When the project is closed, we should clear the `Processing/<Project GUID>` folder of copied assets.
