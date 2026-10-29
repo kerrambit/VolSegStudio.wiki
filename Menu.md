@@ -1,5 +1,7 @@
 # Menu
 
+**This page is old and contains outdated information.**
+
 ## Introduction
 
 <img width="1921" height="1032" alt="obrazek" src="https://github.com/user-attachments/assets/42289d5a-f8a9-4b5f-9975-3abd400eec9c" />
