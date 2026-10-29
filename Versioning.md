@@ -1,7 +1,3 @@
-# Versioning
-
-This page describes how versioning is used.
-
 ## Branches
 
 All development must be done on feature branches. These start with string ```feat-``` followed by the title of the issue associated with them. For example, for issue https://github.com/kerrambit/MolStarApp/issues/1, the feature branch will be named ```feat-1-general---create-github-action-workflows```.
