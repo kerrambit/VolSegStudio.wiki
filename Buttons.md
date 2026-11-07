@@ -24,3 +24,7 @@ Beyond this basic configuration, VolSegStudio also implements the following purp
 
 * Danger
 * Ghost
+
+## Buttons order in dialogues
+
+* `Cancel` & `Delete` - `Cancel` on the left, `Delete` on the right, `Cancel` should be quiet and `Delete` should be loud
