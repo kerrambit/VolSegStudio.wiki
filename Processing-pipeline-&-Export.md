@@ -22,6 +22,12 @@ As for loading, the user has a checkbox available to decide if asset(s) will be 
 #### File streaming
 The idea is: do we need to load the whole file at the beginning? Cannot we stream the data into the viewer as needed, lazily? In this case, we could have a special type of asset, which would work as a source of streaming data somewhere on the disk. However, this feature must still be decided.
 
+### Some assets require  processing
+Assets, whose format is not possible to show inside the Mol* viewer have to be converted first (note only extensions supported by `volsegtools` can be converted). Such assets have the property `requireProcessing`, which defines into which format they are converted to, and if any downsampling is used in the conversion.
+
+### Channels
+Even when input of processing is only one file, it can occur that more files within one resolution are returned as output. This happens because of different channels inside input are separated by `volsegtools`. If this happen, all channels in the chosen resolution are loaded. The names of the output files, which usually just copy the input file name, are appended by `channel_{N}` appendix. If it is not possible to parse the channel number, random appendix is generated in the form `channel_{RANDOM_UUID}`.
+
 ### Previewer-like quality preprocessing
 When an asset is loaded, we have two options to do: process files right now or postpone processing until the end before exporting. The default way is the latter, but can be changed in `Settings - Processing` - `General pipeline`. If the user wants to process file(s) *right after loading*, the `Processing properties` dialogue will be shown, where the file paths are prefilled with their respective types (`Volume`/`Segmentation`) and the settings for processing are taken from the `Settings` - `Processing` - `Formats`. When processing starts, no assets are available before the processed variants are shown in the `Assets Tree`.
 
